@@ -4,18 +4,19 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"aoc": "node --experimental-transform-types --enable-source-maps ./bin/dist/aoc.js",
-		"archive": "node --enable-source-maps ./bin/dist/aoc.js archive",
+		"aoc": "node --experimental-transform-types --enable-source-maps ./bin/src/aoc.ts",
+		"archive": "yarn aoc archive",
 		"build": "tsc",
 		"build:bin": "tsc --project tsconfig.bin.json",
 		"build:output": "yarn clean && yarn build",
 		"clean": "rimraf dist",
 		"clean:bin": "rimraf bin/dist",
-		"inc": "node --enable-source-maps ./bin/dist/aoc.js increment",
+		"inc": "yarn aoc increment",
 		"lint": "prettier --check . && eslint src --ext ts && tsc --noEmit",
 		"format": "prettier --write . && eslint src --ext ts --fix",
 		"fmt": "yarn format",
-		"test": "yarn build:output && node --enable-source-maps ."
+		"test": "yarn build:output && yarn aoc",
+		"test:runner": "node --test bin/test/*.test.mjs"
 	},
 	"contributors": [
 		"ckohen <chaikohen@gmail.com>"
@@ -28,7 +29,7 @@
 	"bugs": {
 		"url": "https://github.com/ckohen/gh-discord-middleware/issues"
 	},
-	"main": "bin/dist/aoc.js",
+	"main": "bin/src/aoc.ts",
 	"devDependencies": {
 		"@types/lodash.merge": "^4.6.9",
 		"@types/node": "^24.19.4",

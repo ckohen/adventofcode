@@ -1,5 +1,5 @@
 {
 	"code-runner.executorMap": {
-		"typescript": "node --enable-source-maps $workspaceRoot -sb"
+		"typescript": "node --experimental-transform-types --enable-source-maps \"$workspaceRoot\" -sb"
 	}
 }
