@@ -1,9 +1,4 @@
-import { readFile } from 'fs/promises';
-
-const sampleInput = (await readFile('inputs/Day2Sample.txt')).toString();
-const input = (await readFile('inputs/Day2.txt')).toString();
-const sampleLines = sampleInput.split('\n');
-const inputLines = input.split('\n');
+export const useRawInput = false;
 
 interface Game {
 	id: number;
@@ -75,7 +70,3 @@ export async function part2(lines: string[]) {
 	}, 0);
 	return result;
 }
-
-console.log(await part1(inputLines));
-sampleLines;
-console.log(await part2(inputLines));

@@ -1,9 +1,4 @@
-import { readFile } from 'fs/promises';
-
-const sampleInput = (await readFile('inputs/Day1Sample.txt')).toString();
-const input = (await readFile('inputs/Day1.txt')).toString();
-const sampleLines = sampleInput.split('\n');
-const inputLines = input.split('\n');
+export const useRawInput = false;
 
 const NumAsString = {
 	one: '1',
@@ -50,7 +45,3 @@ export async function part2(lines: string[]) {
 
 	return result;
 }
-
-part1(inputLines);
-sampleLines;
-console.log(await part2(inputLines));
