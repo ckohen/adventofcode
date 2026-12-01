@@ -7,8 +7,6 @@ import process from 'process';
 import * as dotenv from 'dotenv';
 import { readFile, rename, access, writeFile, cp } from 'fs/promises';
 import { URL } from 'node:url';
-import { default as ts } from 'typescript';
-import { btoa } from 'buffer';
 
 dotenv.config();
 const exec = promisify(execSync);
@@ -269,7 +267,6 @@ command
 		await runCode(toRun, input, options.part, options.time);
 	});
 
-// TODO: use typescript api to compile in place and run
 command
 	.command('run-archive')
 	.argument('<day>', 'the day of AOC to run')
@@ -279,44 +276,12 @@ command
 	.addOption(timeOption)
 	.action(async (day, year, options) => {
 		console.log('Reading archive...');
-		let rawFile: string;
-		try {
-			rawFile = (await readFile(archiveIndexPath(day, year))).toString();
-		} catch (error) {
-			console.error('Error reading archive:\n', error);
-			process.exit(1);
-		}
-
-		console.log('Building...');
-		let compiled: string;
-		try {
-			const localTsConfig = (await import('../../tsconfig.json', { with: { type: 'json' } })).default;
-			compiled = ts.transpileModule(rawFile, {
-				compilerOptions: {
-					...localTsConfig.compilerOptions,
-					// Modules
-					module: ts.ModuleKind.NodeNext,
-					moduleResolution: ts.ModuleResolutionKind.NodeNext,
-					// Emit
-					sourceMap: false,
-					removeComments: true,
-					newLine: ts.NewLineKind.LineFeed,
-					// Language and Environment
-					target: ts.ScriptTarget.ESNext,
-				},
-				fileName: 'input.mts',
-			}).outputText;
-		} catch (err) {
-			console.error('Error building typescript:\n', err);
-			process.exit(1);
-		}
-
 		let toRun: AOCFile;
 		let input: string;
 		try {
-			toRun = await import(`data:text/javascript;base64,${btoa(compiled)}`);
+			toRun = await import(archiveIndexPath(day, year).href);
 		} catch (err) {
-			console.error('Could not process emitted javascript:\n', err);
+			console.error('Could not load archived TypeScript:\n', err);
 			process.exit(1);
 		}
 		try {

@@ -4,7 +4,7 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"aoc": "node --enable-source-maps ./bin/dist/aoc.js",
+		"aoc": "node --experimental-transform-types --enable-source-maps ./bin/dist/aoc.js",
 		"archive": "node --enable-source-maps ./bin/dist/aoc.js archive",
 		"build": "tsc",
 		"build:bin": "tsc --project tsconfig.bin.json",
@@ -30,21 +30,21 @@
 	},
 	"main": "bin/dist/aoc.js",
 	"devDependencies": {
-		"@types/lodash.merge": "^4",
-		"@types/node": "^24.10.1",
-		"eslint": "^9.39.1",
-		"eslint-config-neon": "^0.2.9",
-		"eslint-plugin-import": "^2.32.0",
+		"@types/lodash.merge": "^4.6.9",
+		"@types/node": "^24.19.4",
+		"@typescript/native": "npm:typescript@^7.0.2",
+		"eslint": "^10.16.0",
+		"eslint-config-neon": "^0.5.4",
 		"lodash.merge": "^4.6.2",
-		"prettier": "^3.7.3",
-		"rimraf": "^6.1.2"
+		"prettier": "^3.10.1",
+		"rimraf": "^6.1.4",
+		"typescript": "npm:@typescript/typescript6@^6.0.2"
 	},
-	"packageManager": "yarn@4.12.0",
+	"packageManager": "yarn@4.19.0",
 	"dependencies": {
-		"@commander-js/extra-typings": "^14.0.0",
-		"commander": "^14.0.2",
-		"dotenv": "^17.2.3",
-		"typescript": "^5.9.3",
-		"z3-solver": "^4.15.4"
+		"@commander-js/extra-typings": "^15.1.0",
+		"commander": "^15.1.0",
+		"dotenv": "^18.0.10",
+		"z3-solver": "^5.4.1"
 	}
 }
