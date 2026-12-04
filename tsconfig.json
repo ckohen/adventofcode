@@ -33,7 +33,8 @@
 		"experimentalDecorators": true,
 		"lib": ["ESNext"],
 		"target": "ESNext",
-		"useDefineForClassFields": true
+		"useDefineForClassFields": true,
+		"types": ["node"]
 	},
 	"include": ["src/**/*.ts"]
 }
